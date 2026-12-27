@@ -11,10 +11,10 @@ credit_applications,validite,loan_term_months négatif ou nul,0,29910
 credit_applications,validite,"interest_rate inférieur à 0,5",0,29910
 credit_applications,validite,loan_amount > 3 fois le 99e centile de son type,0,29910
 credit_applications,coherence,décision et loan_id contradictoires,0,29910
-credit_applications,inconnu assumé,"loan_amount inconnu (A6, refus)",4,29910
-credit_applications,inconnu assumé,debt_to_income_ratio inconnu (A7),298,29910
-loan_repayments,format,amount_paid non converti,0,599805
-loan_repayments,inconnu assumé,payment_date inconnue pour une échéance payée (R3),697,599805
+credit_applications,inconnu assumé,"loan_amount inconnu (A6, refus)",8,29910
+credit_applications,inconnu assumé,debt_to_income_ratio inconnu (A7),343,29910
+loan_repayments,format,amount_paid non converti,0,599406
+loan_repayments,inconnu assumé,payment_date inconnue pour une échéance payée (R3),697,599406
 insurance_cross_sell,format,contact_channel hors des libellés attendus,0,24940
 insurance_cross_sell,validite,estimated_annual_premium négative ou nulle,0,24940
-insurance_cross_sell,inconnu assumé,estimated_annual_premium inconnue (S5),375,24940
+insurance_cross_sell,inconnu assumé,estimated_annual_premium inconnue (S5),373,24940

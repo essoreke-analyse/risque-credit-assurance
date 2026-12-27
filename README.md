@@ -11,7 +11,7 @@ Le projet construit deux scores, un score de risque de défaut et un score d'app
 - [x] Cahier des charges
 - [x] Génération des données
 - [x] Étape 1 : qualité des données (chargement, 28 contrôles, 25 règles de nettoyage, contrôles sur la couche propre)
-- [ ] Étape 2 : variable de défaut
+- [x] Étape 2 : variable de défaut (3 échéances impayées consécutives dans les 12 premiers mois)
 - [ ] Étape 3 : score de risque
 - [ ] Étape 4 : score d'appétence
 - [ ] Étape 5 : matrice de décision
@@ -26,6 +26,7 @@ cp .env.exemple .env                     # puis renseigne ta connexion PostgreSQ
 python pipeline/01_charger_brut.py       # charge les fichiers dans le schéma brut
 python pipeline/02_controles_qualite.py  # mesure la qualité de la couche brut
 python pipeline/03_nettoyer.py           # applique les règles et vérifie la couche propre
+python pipeline/04_variable_defaut.py    # construit la variable de défaut et les premiers taux
 ```
 
 ## Structure

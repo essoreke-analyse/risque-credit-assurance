@@ -21,13 +21,13 @@ Les doublons sont retirés en premier, pour ne pas corriger deux fois la même l
 | Règle | Problème | Lignes | Règle appliquée | Justification |
 |---|---|---|---|---|
 | C1 | Même profil enregistré sous deux `client_id` | 140 | On garde le client le plus ancien (date d'entrée en relation la plus ancienne). Une table de correspondance `qualite.correspondance_clients` relie l'identifiant en double au client conservé, et toutes les clés étrangères sont réécrites avec elle. | Un même client compté deux fois fausse les effectifs et les taux. La relation la plus ancienne porte l'historique réel. |
-| C2 | `annual_income` saisi en texte (« 32 400 € ») | 237 | Espaces et symbole € retirés, valeur convertie en nombre. | La valeur est lisible : il s'agit d'un format, pas d'une donnée fausse. |
-| C3 | `annual_income` manquant | 505 | Laissé inconnu. Imputation au moment de la modélisation (médiane par statut d'emploi et tranche d'âge), avec un indicateur « revenu manquant ». | Le revenu ne se recalcule pas à partir des autres colonnes. On vérifiera alors si son absence est liée au défaut. |
-| C4 | `client_since` au format JJ/MM/AAAA | 1 210 | Converti en date à partir des deux formats. | Le premier nombre va jusqu'à 31 : c'est bien le jour, au format français, et non le mois. |
-| C5 | `region` hors des 13 libellés officiels | 529 | Table de correspondance écrite à la main (`IDF` → Île-de-France, `PACA` → Provence-Alpes-Côte d'Azur…), après suppression des espaces en début et en fin. | Les abréviations ne se devinent pas par une règle automatique ; la table se relit et se vérifie. |
-| C6 | `employment_status` hors des 7 libellés | 294 | Table de correspondance (`cdi`, `C.D.I.` → CDI ; `retraite` → Retraité ; `Travailleur indépendant` → Indépendant…). | Même logique que les régions. |
+| C2 | `annual_income` saisi en texte (« 32 400 € ») | 232 | Espaces et symbole € retirés, valeur convertie en nombre. | La valeur est lisible : il s'agit d'un format, pas d'une donnée fausse. |
+| C3 | `annual_income` manquant | 503 | Laissé inconnu. Imputation au moment de la modélisation (médiane par statut d'emploi et tranche d'âge), avec un indicateur « revenu manquant ». | Le revenu ne se recalcule pas à partir des autres colonnes. On vérifiera alors si son absence est liée au défaut. |
+| C4 | `client_since` au format JJ/MM/AAAA | 1 206 | Converti en date à partir des deux formats. | Le premier nombre va jusqu'à 31 : c'est bien le jour, au format français, et non le mois. |
+| C5 | `region` hors des 13 libellés officiels | 527 | Table de correspondance écrite à la main (`IDF` → Île-de-France, `PACA` → Provence-Alpes-Côte d'Azur…), après suppression des espaces en début et en fin. | Les abréviations ne se devinent pas par une règle automatique ; la table se relit et se vérifie. |
+| C6 | `employment_status` hors des 7 libellés | 287 | Table de correspondance (`cdi`, `C.D.I.` → CDI ; `retraite` → Retraité ; `Travailleur indépendant` → Indépendant…). | Même logique que les régions. |
 | C7 | `age` impossible (7, 12, 0, -1, 999) | 18 | Remplacé par une valeur inconnue. | 0, -1 et 999 sont des codes de saisie ; un mineur ne peut pas être client emprunteur. Aucune date de naissance ne permet de retrouver l'âge réel. |
-| C8 | `digital_app_usage_score` manquant | 200 | Laissé inconnu, traité au moment de la modélisation avec un indicateur. | Aucune autre colonne ne permet de le retrouver. |
+| C8 | `digital_app_usage_score` manquant | 201 | Laissé inconnu, traité au moment de la modélisation avec un indicateur. | Aucune autre colonne ne permet de le retrouver. |
 
 ### credit_applications (30 300 lignes brutes)
 
@@ -39,8 +39,8 @@ Les doublons sont retirés en premier, pour ne pas corriger deux fois la même l
 | A4 | `loan_term_months` négatif | 15 | Valeur absolue retenue. | Les valeurs (-24, -36, -180…) sont exactement des durées standard de leur type de crédit : erreur de signe. |
 | A5 | `interest_rate` inférieur à 0,5 | 61 | Multiplié par 100. | 0,0397 est un taux de 3,97 % saisi en décimal ; une fois corrigé, il retombe dans la fourchette de son type de crédit et de son année. |
 | A6 | `loan_amount` aberrant (plus de 3 fois le 99e centile de son type) | 24 | **Crédit accordé :** montant recalculé à partir de la mensualité, du taux et de la durée (formule de l'annuité). **Crédit refusé :** montant déclaré inconnu. | Pour un crédit accordé, la mensualité permet de retrouver le montant exact. Un refus n'a pas de mensualité : on ne peut pas vérifier le montant, donc on ne le devine pas. |
-| A7 | `debt_to_income_ratio` manquant | 915 | **Crédit accordé hors immobilier, revenu connu :** recalculé = (mensualité + charges existantes) / (revenu annuel / 12). **Autres cas :** laissé inconnu, avec un indicateur. | La formule reproduit exactement tous les taux d'effort connus de ces crédits. Pour l'immobilier, le revenu du foyer (co-emprunteur) n'est pas dans les données ; pour un refus, la mensualité manque. |
-| A8 | `client_id` absent de `clients_profile` | 92 | Demande mise en quarantaine (`qualite.quarantaine`, motif « client inexistant »), exclue des modèles. Les échéances des crédits concernés (68 crédits accordés) suivent leur crédit en quarantaine. | Sans profil client, il manque le revenu, l'âge et l'emploi : la demande ne peut pas être scorée. On la garde pour pouvoir la réintégrer si le client est retrouvé. |
+| A7 | `debt_to_income_ratio` manquant | 907 | **Crédit accordé hors immobilier, revenu connu :** recalculé = (mensualité + charges existantes) / (revenu annuel / 12). **Autres cas :** laissé inconnu, avec un indicateur. | La formule reproduit exactement tous les taux d'effort connus de ces crédits. Pour l'immobilier, le revenu du foyer (co-emprunteur) n'est pas dans les données ; pour un refus, la mensualité manque. |
+| A8 | `client_id` absent de `clients_profile` | 90 | Demande mise en quarantaine (`qualite.quarantaine`, motif « client inexistant »), exclue des modèles. Les échéances des crédits concernés (71 crédits accordés) suivent leur crédit en quarantaine. | Sans profil client, il manque le revenu, l'âge et l'emploi : la demande ne peut pas être scorée. On la garde pour pouvoir la réintégrer si le client est retrouvé. |
 | — | Demandes refusées (environ 25 %) | — | Conservées, avec leur décision. | Ce n'est pas une anomalie : elles servent à mesurer le biais de sélection du score. |
 
 ### loan_repayments (601 810 lignes brutes)
@@ -57,9 +57,9 @@ Les doublons sont retirés en premier, pour ne pas corriger deux fois la même l
 |---|---|---|---|---|
 | S1 | `campaign_id` présent plusieurs fois (lignes identiques) | 150 | Une seule ligne conservée. | Double chargement. |
 | S2 | `contact_channel` hors des 6 libellés | 2 653 | Table de correspondance (`E-mail`, `mail` → Email ; `Tel`, `Tél.` → Téléphone ; `App`, `Mobile` → Application mobile ; `Postal` → Courrier…). | Même logique que les régions. « Mobile » désigne l'application, pas le téléphone : la table le précise. |
-| S3 | `contact_channel` manquant | 1 003 | Catégorie « Non renseigné ». | Les contacts sans canal souscrivent comme les autres (13,1 % contre 12,8 %) : le canal manque au hasard. Remplacer par « Email » fausserait l'effet du canal, variable clé du score d'appétence. |
+| S3 | `contact_channel` manquant | 1 002 | Catégorie « Non renseigné ». | Les contacts sans canal souscrivent comme les autres (13,2 % contre 12,5 %) : le canal manque au hasard. Remplacer par « Email » fausserait l'effet du canal, variable clé du score d'appétence. |
 | S4 | `estimated_annual_premium` négative | 12 | Valeur absolue retenue. | Le montant, une fois positif, correspond aux primes du même produit : erreur de signe. |
-| S5 | `estimated_annual_premium` manquante | 377 | Laissée inconnue. Imputée par la médiane du produit uniquement pour la simulation de gain de la campagne. | La prime n'entre pas dans le score d'appétence ; elle ne sert qu'à chiffrer le gain. |
+| S5 | `estimated_annual_premium` manquante | 379 | Laissée inconnue. Imputée par la médiane du produit uniquement pour la simulation de gain de la campagne. | La prime n'entre pas dans le score d'appétence ; elle ne sert qu'à chiffrer le gain. |
 | S6 | `client_id` absent de `clients_profile` | 60 | Contact mis en quarantaine, exclu des modèles. | Même logique que A8. |
 
 ## Contrôle final

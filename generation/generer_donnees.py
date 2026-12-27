@@ -262,7 +262,8 @@ for i in np.flatnonzero(acc):
     p12 = p_def_tri[i]
     mois_defaut = None
     if rng.random() < p12:
-        mois_defaut = int(np.clip(round(rng.gamma(2.2, 2.4)), 1, 10))  # 3 impayés consécutifs avant la 12e échéance
+        g = int(round(rng.gamma(2.2, 2.4)))  # 3 impayés consécutifs avant la 12e échéance
+        mois_defaut = g if 1 <= g <= 10 else (1 if g < 1 else 1 + (g - 1) % 10)  # queue répartie, pas d'accumulation à 10
     elif rng.random() < p12 * 0.6:
         mois_defaut = int(rng.integers(11, 37))  # défaut plus tardif, hors fenêtre de 12 mois
     fragile = rng.random() < min(0.9, 4 * p12)

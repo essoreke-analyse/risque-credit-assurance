@@ -1,0 +1,7 @@
+loan_type,nb_credits,nb_defauts,taux_defaut_pct
+Renouvelable,3123,138,4.42
+Travaux,2644,116,4.39
+Consommation,6785,270,3.98
+Auto,4617,159,3.44
+Immobilier,2436,15,0.62
+Tous types,19605,698,3.56

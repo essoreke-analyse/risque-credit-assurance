@@ -1,10 +1,10 @@
 regle,table_source,description,nb_lignes
 C1,clients_profile,doublon rattaché au client le plus ancien,140
-C2,clients_profile,revenu saisi en texte converti,237
+C2,clients_profile,revenu saisi en texte converti,232
 C3,clients_profile,revenu manquant laissé inconnu,500
-C4,clients_profile,date d'entrée convertie depuis JJ/MM/AAAA,1210
-C5,clients_profile,région ramenée au libellé officiel,529
-C6,clients_profile,statut d'emploi ramené au libellé attendu,294
+C4,clients_profile,date d'entrée convertie depuis JJ/MM/AAAA,1206
+C5,clients_profile,région ramenée au libellé officiel,527
+C6,clients_profile,statut d'emploi ramené au libellé attendu,287
 C7,clients_profile,âge impossible remplacé par inconnu,18
 C8,clients_profile,score digital manquant laissé inconnu,200
 A1,credit_applications,ligne en double retirée,200
@@ -12,18 +12,18 @@ A2,credit_applications,version en double d'une demande retirée,100
 A3,credit_applications,date convertie depuis JJ/MM/AAAA,1500
 A4,credit_applications,durée négative remise en positif,15
 A5,credit_applications,taux saisi en décimal multiplié par 100,60
-A6,credit_applications,montant aberrant recalculé (accordé),19
-A6,credit_applications,montant aberrant laissé inconnu (refusé),4
-A7,credit_applications,taux d'effort recalculé,598
-A7,credit_applications,taux d'effort laissé inconnu,298
+A6,credit_applications,montant aberrant recalculé (accordé),15
+A6,credit_applications,montant aberrant laissé inconnu (refusé),8
+A7,credit_applications,taux d'effort recalculé,554
+A7,credit_applications,taux d'effort laissé inconnu,343
 A8,credit_applications,demande mise en quarantaine (client inexistant),90
 R1,loan_repayments,échéance en double retirée,400
-A8,loan_repayments,crédits dont les échéances suivent la quarantaine,68
+A8,loan_repayments,crédits dont les échéances suivent la quarantaine,71
 R2,loan_repayments,montant payé converti depuis la virgule décimale,1500
 R3,loan_repayments,échéance payée dont la date reste inconnue,697
 S1,insurance_cross_sell,ligne en double retirée,150
-S2,insurance_cross_sell,canal ramené au libellé attendu,2633
-S3,insurance_cross_sell,canal manquant classé « Non renseigné »,998
+S2,insurance_cross_sell,canal ramené au libellé attendu,2638
+S3,insurance_cross_sell,canal manquant classé « Non renseigné »,999
 S4,insurance_cross_sell,prime négative remise en positif,12
-S5,insurance_cross_sell,prime manquante laissée inconnue,375
+S5,insurance_cross_sell,prime manquante laissée inconnue,373
 S6,insurance_cross_sell,contact mis en quarantaine (client inexistant),60
