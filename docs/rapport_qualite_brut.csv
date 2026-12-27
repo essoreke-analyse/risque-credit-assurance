@@ -1,0 +1,29 @@
+table_source,famille,controle,nb_lignes,total_lignes,pct_lignes
+clients_profile,completude,annual_income manquant,505,20140,2.51
+clients_profile,completude,digital_app_usage_score manquant,200,20140,0.99
+clients_profile,format,client_since hors format AAAA-MM-JJ,1210,20140,6.01
+clients_profile,format,region hors des 13 libellés officiels,529,20140,2.63
+clients_profile,format,employment_status hors des 7 libellés attendus,294,20140,1.46
+clients_profile,format,annual_income saisi en texte (non numérique),237,20140,1.18
+clients_profile,unicite,même profil enregistré sous plusieurs client_id,140,20140,0.70
+clients_profile,unicite,client_id présent plusieurs fois,0,20140,0.00
+clients_profile,validite,age hors de 18 à 100 ans,18,20140,0.09
+credit_applications,coherence,décision et loan_id contradictoires,0,30300,0.00
+credit_applications,completude,debt_to_income_ratio manquant,915,30300,3.02
+credit_applications,format,application_date hors format AAAA-MM-JJ,1512,30300,4.99
+credit_applications,integrite,client_id absent de clients_profile,92,30300,0.30
+credit_applications,unicite,application_id présent plusieurs fois,300,30300,0.99
+credit_applications,unicite,ligne entièrement identique à une autre,200,30300,0.66
+credit_applications,validite,"interest_rate inférieur à 0,5 (taux saisi en décimal ?)",61,30300,0.20
+credit_applications,validite,loan_amount > 3 fois le 99e centile de son type,24,30300,0.08
+credit_applications,validite,loan_term_months négatif ou nul,15,30300,0.05
+insurance_cross_sell,completude,contact_channel manquant,1003,25150,3.99
+insurance_cross_sell,completude,estimated_annual_premium manquant,377,25150,1.50
+insurance_cross_sell,format,contact_channel hors des 6 libellés attendus,2653,25150,10.55
+insurance_cross_sell,integrite,client_id absent de clients_profile,60,25150,0.24
+insurance_cross_sell,unicite,campaign_id présent plusieurs fois,150,25150,0.60
+insurance_cross_sell,validite,estimated_annual_premium négative ou nulle,12,25150,0.05
+loan_repayments,coherence,échéance payée sans date de paiement,700,601810,0.12
+loan_repayments,format,amount_paid non numérique (virgule décimale),1500,601810,0.25
+loan_repayments,integrite,loan_id absent des crédits accordés,0,601810,0.00
+loan_repayments,unicite,repayment_id présent plusieurs fois,400,601810,0.07

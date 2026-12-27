@@ -1,0 +1,20 @@
+table_source,famille,controle,nb_lignes,total_lignes
+clients_profile,format,region hors des 13 libellés officiels,0,20000
+clients_profile,format,employment_status hors des 7 libellés,0,20000
+clients_profile,format,client_since non convertie en date,0,20000
+clients_profile,validite,age hors de 18 à 100 ans,0,20000
+clients_profile,inconnu assumé,age inconnu (C7),18,20000
+clients_profile,inconnu assumé,annual_income inconnu (C3),500,20000
+clients_profile,inconnu assumé,digital_app_usage_score inconnu (C8),200,20000
+credit_applications,format,application_date non convertie en date,0,29910
+credit_applications,validite,loan_term_months négatif ou nul,0,29910
+credit_applications,validite,"interest_rate inférieur à 0,5",0,29910
+credit_applications,validite,loan_amount > 3 fois le 99e centile de son type,0,29910
+credit_applications,coherence,décision et loan_id contradictoires,0,29910
+credit_applications,inconnu assumé,"loan_amount inconnu (A6, refus)",4,29910
+credit_applications,inconnu assumé,debt_to_income_ratio inconnu (A7),298,29910
+loan_repayments,format,amount_paid non converti,0,599805
+loan_repayments,inconnu assumé,payment_date inconnue pour une échéance payée (R3),697,599805
+insurance_cross_sell,format,contact_channel hors des libellés attendus,0,24940
+insurance_cross_sell,validite,estimated_annual_premium négative ou nulle,0,24940
+insurance_cross_sell,inconnu assumé,estimated_annual_premium inconnue (S5),375,24940

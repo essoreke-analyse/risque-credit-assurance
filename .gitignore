@@ -1,0 +1,9 @@
+# Identifiants de connexion : jamais sur GitHub
+.env
+
+# Données : régénérées à l'identique par generation/generer_donnees.py
+donnees/brutes/*.csv
+corrige/
+
+__pycache__/
+.ipynb_checkpoints/
